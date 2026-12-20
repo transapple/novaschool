@@ -335,6 +335,8 @@ img.sav{object-position:50% 25%}
 .mdl{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;display:flex;align-items:center;justify-content:center;padding:12px}
 .mbox{background:var(--card);color:var(--tx);border-radius:18px;padding:16px;width:100%;max-width:460px;max-height:92vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .mbox button{width:100%;margin:0 0 8px}.mbox .kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:14px;margin:12px 0}.mbox .kv span:nth-child(odd){color:var(--mut)}
+.mbox details.pd{border-top:1px solid var(--bd);margin-top:4px}.mbox details.pd>summary{list-style:none;cursor:pointer;padding:13px 2px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;align-items:center}.mbox details.pd>summary::-webkit-details-marker{display:none}.mbox details.pd>summary::after{content:"\203A";font-size:22px;line-height:1;transition:transform .15s}.mbox details.pd[open]>summary::after{transform:rotate(90deg)}.mbox details.pd>.pdb{padding-bottom:8px}
+.mbox .pcen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:16px 0 8px}.mbox .pcen small{display:block;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}.mbox .pcen b{display:block;font-size:14px;margin-top:2px;text-transform:capitalize}
 .mbox .brow{display:flex;gap:8px}.mbox .brow button{width:auto;flex:1}
 .av{object-fit:cover;display:block}img.av{width:34px;height:34px;border-radius:50%}
 #homeBox .hero{display:block;padding:10px 12px;text-align:center}
@@ -966,15 +968,34 @@ html body header{padding-left:calc(6px + env(safe-area-inset-left))!important;pa
 
   <div data-t="stu" data-s="add" id="stuBox" class="card hide">
     <h3>Register student</h3>
+    <div class="sglbl">Personal</div>
     <div style="text-align:center;margin-bottom:12px"><div id="sPh" class="sav lg" style="cursor:pointer;margin:0 auto" onclick="regPhotoMenu()" role="button" aria-label="Add student photo"><svg class="ic" style="width:44px;height:44px"><use href="#i-user"/></svg></div><div class="mut" style="margin-top:4px">Tap the circle to add a photo (optional)</div></div>
     <input id="sCam" type="file" accept="image/*" capture="environment" class="hide" onchange="regPic(this)"><input id="sGal" type="file" accept="image/*" class="hide" onchange="regPic(this)">
     <input id="fn" placeholder="Full name" autocomplete="off" oninput="nameLive('fn')">
     <div class="mut" style="margin:4px 0">Date of birth</div>
     <div class="row" style="grid-template-columns:1fr 1fr 1.5fr"><input id="dd" inputmode="numeric" maxlength="2" placeholder="Day" oninput="dobNext(this,2,'dm')"><input id="dm" inputmode="numeric" maxlength="2" placeholder="Month" oninput="dobNext(this,2,'dy')"><input id="dy" inputmode="numeric" maxlength="4" placeholder="Year" oninput="dobNext(this,4,'')"></div>
-    <div class="row"><select id="gen"><option value="male">Male</option><option value="female">Female</option></select><select id="cid"></select></div>
+    <div class="row"><select id="gen"><option value="male">Male</option><option value="female">Female</option></select><select id="rlg"><option value="">Religion</option><option>Anglican</option><option>Catholic</option><option>Muslim</option><option>Pentecostal</option><option>Seventh-day Adventist</option><option>Other</option></select></div>
+    <div class="row"><input id="nat" placeholder="Nationality"><input id="dist" placeholder="Home district"></div>
+    <input id="vil" placeholder="Village / address">
+    <div class="sglbl">School</div>
+    <div class="row"><select id="cid"></select><select id="ltype"><option value="Day">Day</option><option value="Boarding">Boarding</option></select></div>
+    <div class="mut" style="margin:4px 0">Admission date</div>
+    <input id="admd" type="date">
+    <input id="lin" placeholder="LIN (optional)" autocomplete="off">
+    <input id="prevs" placeholder="Previous school">
+    <div class="sglbl">Parent / guardian</div>
     <input id="gn" placeholder="Parent / guardian name" oninput="nameLive('gn')">
     <select id="gRel" onchange="relPick('g')"><option value="">Relationship to the learner</option><option>Father</option><option>Mother</option><option>Parent</option><option>Guardian</option><option>Next of kin</option><option>Aunt</option><option>Uncle</option><option>Grandparent</option><option>Sibling</option><option value="__o">Other (write it)</option></select><input id="gRelO" placeholder="Write the relationship, e.g. Neighbour" maxlength="40" style="display:none">
     <input id="gp" type="tel" inputmode="tel" placeholder="Parent / guardian phone number">
+    <input id="gp2" type="tel" inputmode="tel" placeholder="Other phone (optional)">
+    <input id="ge" type="email" inputmode="email" placeholder="Email (optional)" autocomplete="off">
+    <input id="go" placeholder="Occupation">
+    <div class="sglbl">Emergency contact</div>
+    <input id="en" placeholder="Emergency contact name">
+    <div class="row"><select id="er"><option value="">Relationship</option><option>Mother</option><option>Father</option><option>Grandmother</option><option>Grandfather</option><option>Aunt</option><option>Uncle</option><option>Sister</option><option>Brother</option><option>Guardian</option><option>Neighbour</option></select><input id="ep" type="tel" inputmode="tel" placeholder="Emergency phone"></div>
+    <div class="sglbl">Health</div>
+    <div class="row"><select id="bg"><option value="">Blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select><input id="sn" placeholder="Special needs (if any)"></div>
+    <textarea id="med" rows="3" placeholder="Medical conditions or allergies, for example asthma" style="width:100%;box-sizing:border-box"></textarea>
     <button onclick="addStudent()">Save student</button>
     <div id="serr" class="err"></div>
   </div>
@@ -1305,21 +1326,53 @@ async function stuPurgeAll(){const ids=trashed.map(x=>x.id);if(!ids.length)retur
 async function stuRestore(i){const s=trashed.find(x=>x.id===i);if(!s)return;
   const{error}=await sb.from("students").update({deleted_at:null,status:s.status_before_trash||"active",status_before_trash:null}).eq("id",i);
   if(error)return alert(error.message);await loadStudents()}
+const REG_PH=/^\+?[\d\s-]{9,15}$/,regV=id=>{const e=$(id);return e?e.value.trim():""},regN=id=>regV(id)||null;
+function regDefaults(){const n=$("nat"),a=$("admd");if(n&&!n.value)n.value="Ugandan";if(a&&!a.value){const d=new Date();a.value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}}
+function regBad(){for(const[i,m]of[["gp","guardian phone"],["gp2","second phone"],["ep","emergency phone"]])if(regV(i)&&!REG_PH.test(regV(i)))return"Enter a valid "+m+" number.";if(regV("ge")&&!/^\S+@\S+\.\S+$/.test(regV("ge")))return"Enter a valid email address.";return""}
+function regExt(){return{nationality:regN("nat"),religion:regN("rlg"),home_district:regN("dist"),village:regN("vil"),learner_type:regN("ltype"),admission_date:regN("admd"),lin:regN("lin"),previous_school:regN("prevs"),guardian_phone2:regN("gp2"),guardian_email:regN("ge"),guardian_occupation:regN("go"),emergency_name:regN("en"),emergency_relationship:regN("er"),emergency_phone:regN("ep"),blood_group:regN("bg"),medical_notes:regN("med"),special_needs:regN("sn")}}
+regDefaults();
+/* STEPS: turns any card whose sections start with a .sglbl label into a multi-step form (progress bar, Back / Next, per-step check) */
+function mkSteps(boxId,check){
+  const box=$(boxId);if(!box)return null;
+  const kids=[...box.children],h=kids.find(e=>e.tagName==="H3"),first=kids.findIndex(e=>e.classList.contains("sglbl"));
+  if(first<0)return null;
+  const groups=[];let cur=null;
+  kids.slice(first).forEach(e=>{if(e.classList.contains("sglbl")){cur={title:e.textContent.trim(),els:[]};groups.push(cur)}cur.els.push(e)});
+  const pages=groups.map(g=>{const d=document.createElement("div");d.className="stp";g.els[0].before(d);g.els.forEach(e=>d.appendChild(e));return d});
+  const bar=document.createElement("div"),tt=document.createElement("div"),err=document.createElement("div"),nav=document.createElement("div");
+  bar.className="stpbar";bar.innerHTML=groups.map(()=>"<i></i>").join("");tt.className="stpt";err.className="err";nav.className="stpnav";
+  nav.innerHTML='<button type="button" class="alt" data-b>Back</button><button type="button" data-n>Next</button>';
+  pages[0].before(bar);bar.after(tt);pages[pages.length-1].after(err);err.after(nav);
+  let i=0;const bB=nav.querySelector("[data-b]"),bN=nav.querySelector("[data-n]");
+  function go(n){i=n;pages.forEach((p,k)=>p.classList.toggle("on",k===i));[...bar.children].forEach((x,k)=>x.classList.toggle("on",k<=i));
+    tt.innerHTML="<b></b><span>Step "+(i+1)+" of "+pages.length+"</span>";tt.firstChild.textContent=groups[i].title;
+    bB.classList.toggle("hide",i===0);bN.classList.toggle("hide",i===pages.length-1);nav.classList.toggle("one",i===0||i===pages.length-1);err.textContent="";
+    const top=(h||box).getBoundingClientRect().top;if(top<0)window.scrollTo({top:window.scrollY+top-8})}
+  bN.onclick=()=>{const m=check?check(i):"";if(m){err.textContent=m;return}go(i+1)};
+  bB.onclick=()=>go(i-1);
+  go(0);return{go,get step(){return i}}}
+window.regSteps=mkSteps("stuBox",i=>{
+  if(i===0){if(!nameCheck("fn"))return"Enter the learner's full name.";if(!dobValue())return"Enter a valid date of birth: day, month and year."}
+  if(i===2){const g=$("gn").value.trim();if(g&&g.length<NAMEMIN)return"Names must be at least "+NAMEMIN+" characters.";return regBad()}
+  if(i===3)return regBad();return""});
 async function addStudent(){
   const school_id=me.role==="super_admin"?$("sch").value:me.school_id;
   if(!school_id){$("serr").textContent="Create or select a school first.";return}
   const nm=$("fn").value.trim().replace(/\s+/g," ").split(" ");
   if(!nameCheck("fn"))return;{const gv=$("gn").value.trim();if(gv&&gv.length<NAMEMIN){fmsg("gn","Names must be at least "+NAMEMIN+" characters");return}fmsg("gn","")}
+  {const bad=regBad();if(bad){$("serr").textContent=bad;return}}
   const dobv=dobValue();
   if(!dobv){$("serr").textContent="Enter a valid date of birth: day, month and year (for example 07, 03, 2015).";return}
   {const w=$("cid").value?clFullMsg($("cid").value):"";if(w&&!confirm(w)){$("serr").textContent="Choose another class or stream.";return}}
   $("serr").textContent="Saving...";
-  const{data:row,error}=await sb.from("students").insert({school_id,first_name:nm[0],last_name:nm.slice(1).join(" "),date_of_birth:dobv,gender:$("gen").value,class_id:$("cid").value||null,class_level:$("cid").value?$("cid").selectedOptions[0].text:null,guardian_name:$("gn").value,guardian_relationship:relVal("g"),guardian_phone:$("gp").value}).select("id").single();
-  if(error){$("serr").textContent=error.message;return}
-  let note="";
+  const base={school_id,first_name:nm[0],last_name:nm.slice(1).join(" "),date_of_birth:dobv,gender:$("gen").value,class_id:$("cid").value||null,class_level:$("cid").value?$("cid").selectedOptions[0].text:null,guardian_name:$("gn").value,guardian_relationship:relVal("g"),guardian_phone:$("gp").value};
+  let{data:row,error}=await sb.from("students").insert({...base,...regExt()}).select("id").single(),note0="";
+  if(error&&/column|schema cache/i.test(error.message||"")){({data:row,error}=await sb.from("students").insert(base).select("id").single());if(!error)note0="Student saved, but the extra details were not stored. Run student-fields.sql in the Supabase SQL editor first. "}
+  if(error){$("serr").textContent=/duplicate|unique/i.test(error.message||"")&&/lin/i.test(error.message||"")?"That LIN belongs to another learner.":error.message;return}
+  let note=note0;
   if(regBlob){try{const u=await upImg(`${me.id}/students/${row.id}.jpg`,regBlob),{error:e2}=await sb.from("students").update({photo_url:u}).eq("id",row.id);if(e2)throw e2}catch(x){note="Student saved, but the photo could not be saved: "+(x.message||"")}}
   $("serr").textContent=note;regBlob=null;$("sPh").innerHTML='<svg class="ic" style="width:44px;height:44px"><use href="#i-user"/></svg>';
-  ["fn","gn","gp","dd","dm","dy","gRel","gRelO"].forEach(i=>$(i).value="");$("gRelO").style.display="none";loadStudents()
+  ["fn","gn","gp","dd","dm","dy","gRel","gRelO","rlg","dist","vil","ltype","lin","prevs","gp2","ge","go","en","er","ep","bg","sn","med"].forEach(i=>{const e=$(i);if(e)e.value=e.tagName==="SELECT"?(e.options[0]?e.options[0].value:""):""});$("gRelO").style.display="none";regDefaults();if(window.regSteps)regSteps.go(0);loadStudents()
 }
 const SUBS={stu:[["list","Students"],["add","Register"],["trash","Trash","ad"]],cls:[["list","Classes"]],att:[["stu","Students"]],fee:[["hist","Payment history"],["struct","Fee structure"],["health","Fees Health"],["status","Payment Status"],["remind","Reminders"]],res:[["scores","Scores"],["new","New test"],["report","Report"]],tea:[["list","Staff"]],ss:[["terms","Terms"],["subjects","Subjects"]],tt:[["class","Classes"],["teacher","Teachers"]],ann:[["list","Announcements"],["new","New","ad"]],an:[["school","School"],["district","District","sa"],["national","National","sa"]]};
 let subs={};
@@ -3223,11 +3276,12 @@ const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-/i,fdt=t=>t?new Date(t).toLocaleString(unde
 const sName=s=>s?`${s.first_name||""} ${s.last_name||""}`.trim():"";
 const xBtn='<button data-lp="skip" aria-label="Close" onclick="closeModal()" style="position:absolute;top:-4px;right:-4px;width:34px;height:34px;margin:0;padding:0;border-radius:50%;background:var(--bg);color:var(--tx);border:0;font-size:22px;line-height:1;display:grid;place-items:center">&times;</button>';
 const sec=(t,h)=>`<div style="margin-top:14px"><b style="display:block;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">${t}</b>${h}</div>`;
+const dt=(t,h,o)=>`<details class="pd"${o?" open":""}><summary>${t}</summary><div class="pdb">${h}</div></details>`;
 const kvs=a=>`<div class="kv">${a.filter(x=>x[1]!==""&&x[1]!=null).map(x=>`<span>${esc(x[0])}</span><span>${x[2]?x[1]:esc(x[1])}</span>`).join("")}</div>`;
 const tname=id=>{const t=terms.find(x=>x.id===id);return t?t.name+" "+(t.academic_year||""):"Term"};
 const tchr=id=>{const t=staff.find(x=>x.id===id);return t?(t.full_name||t.name||""):""};
 async function stuView(i){if(typeof tab!=="undefined"&&tab!=="stu")return;const s=students.find(x=>x.id===i);if(!s)return;
-  const c=classes.find(x=>x.id===s.class_id),head=`<div style="position:relative;padding-right:34px">${xBtn}<div style="display:flex;gap:12px;align-items:center">${stuAv(s,1)}<div style="min-width:0"><b style="display:block;font-size:18px">${esc(sName(s))}</b><div class="id">${esc(s.national_student_id)}</div>${stuInactive(s)?'<span class="tag" style="background:#fef3c7;color:#b45309">Inactive · transferred</span>':`<span class="tag">${esc(s.status||"")}</span>`}</div></div></div>`;
+  const c=classes.find(x=>x.id===s.class_id),head=`<div style="position:relative">${xBtn}<div style="text-align:center"><div style="display:flex;justify-content:center">${stuAv(s,1)}</div><b style="display:block;font-size:20px;margin-top:10px">${esc(sName(s))}</b><div class="id">${esc(s.national_student_id)}</div>${c?`<a href="#" onclick="clsView('${c.id}');return false" style="display:inline-block;margin-top:4px;font-size:14px">${esc(sCls(s))} ›</a>`:'<div class="mut" style="font-size:14px;margin-top:4px">No class yet</div>'}${stuInactive(s)?'<div><span class="tag" style="background:#fef3c7;color:#b45309;margin-top:6px">Inactive · transferred</span></div>':""}</div></div>`;
   modal(head+'<p class="mut" style="margin-top:14px">Loading full record…</p>');
   const q=async f=>{try{const r=await f();return r.data||[]}catch(e){return[]}},
   [att,bl,pay,rs,gl]=await Promise.all([q(()=>sb.from("attendance").select("status,attendance_date").eq("student_id",i).order("attendance_date",{ascending:false}).limit(400)),
@@ -3239,17 +3293,19 @@ async function stuView(i){if(typeof tab!=="undefined"&&tab!=="stu")return;const 
   const ph=await phGet(s.national_student_id);
   const subLines=(()=>{const seen=new Set(),out=[];asg.forEach(a=>{const sj=subjects.find(x=>x.id===a.subject_id);if(!sj)return;const k=a.subject_id||sj.name.toLowerCase();if(seen.has(k)||seen.has("n:"+sj.name.trim().toLowerCase()))return;seen.add(k);seen.add("n:"+sj.name.trim().toLowerCase());out.push(sj.name)});return out})();
   const subHTML=subLines.length?subLines.map(n=>`<div class="sbl" title="${esc(n)}">${esc(n)}</div>`).join(""):"None linked yet";
-  const ctn=c&&tchr(c.class_teacher_id);
-  let h=head+sec("Personal",kvs([["Gender",s.gender],["Date of birth",s.date_of_birth],["Registered",s.created_at?new Date(s.created_at).toLocaleDateString():""]]));
-  h+=sec("Class",c?kvs([["Class",`<a href="#" onclick="clsView('${c.id}');return false">${esc(sCls(s))} ›</a>`,1],["Class teacher",ctn?`<span class="lnk">${esc(ctn)} ›</span>`:"Not set",!!ctn],["Subjects",subHTML,1]]):'<p class="mut">Not in a class yet.</p>');
-  h+=sec("Parent / guardian",ph&&ph.length?ph.map(p=>kvs([["Name",p.parent_name],["Relationship",p.relationship||s.guardian_relationship],["Phone",p.phone||s.guardian_phone]])+(p.status==="pending"?'<p class="mut" style="font-size:12px;margin:-6px 0 6px">Linked by the parent in Parent Hub</p>':"")).join(""):kvs([["Name",s.guardian_name],["Relationship",s.guardian_relationship],["Phone",s.guardian_phone]])+phHint(s.id,ph?ph.length:-1));
-  h+=sec("Attendance",tot?kvs([["Rate",rate+"% ("+tot+" days recorded)"],["Present / Late",cnt.present+" / "+cnt.late],["Absent / Excused",cnt.absent+" / "+cnt.excused],["Last absent",(att.find(a=>String(a.status).toLowerCase()==="absent")||{}).attendance_date]]):'<p class="mut">No attendance recorded yet.</p>');
+  const ctn=c&&tchr(c.class_teacher_id),gx=kvs([["Other phone",s.guardian_phone2],["Email",s.guardian_email],["Occupation",s.guardian_occupation]]);
+  let h=head+`<div class="pcen">${[["Gender",s.gender],["Date of birth",s.date_of_birth],["Registered",s.created_at?new Date(s.created_at).toLocaleDateString():""]].filter(x=>x[1]).map(x=>`<div><small>${x[0]}</small><b>${esc(x[1])}</b></div>`).join("")}</div>`;
+  if(c)h+=dt("Subjects",kvs([["Class teacher",ctn?`<span class="lnk">${esc(ctn)}</span>`:"Not set",1],["Subjects",subHTML,1]]));
+  h+=dt("Parent / guardian",(ph&&ph.length?ph.map(p=>kvs([["Name",p.parent_name],["Relationship",p.relationship||s.guardian_relationship],["Phone",p.phone||s.guardian_phone]])+(p.status==="pending"?'<p class="mut" style="font-size:12px;margin:-6px 0 6px">Linked by the parent in Parent Hub</p>':"")).join(""):kvs([["Name",s.guardian_name],["Relationship",s.guardian_relationship],["Phone",s.guardian_phone]])+phHint(s.id,ph?ph.length:-1))+gx,1);
+  {const dx=[["Nationality",s.nationality],["Religion",s.religion],["Home district",s.home_district],["Village / address",s.village],["Learner type",s.learner_type],["Admission date",s.admission_date],["LIN",s.lin],["Previous school",s.previous_school]].filter(x=>x[1]);if(dx.length)h+=dt("More details",kvs(dx));
+   const eh=[["Emergency contact",s.emergency_name],["Relationship",s.emergency_relationship],["Emergency phone",s.emergency_phone],["Blood group",s.blood_group],["Medical / allergies",s.medical_notes],["Special needs",s.special_needs]].filter(x=>x[1]);if(eh.length)h+=dt("Emergency & health",kvs(eh))}
+  h+=dt("Attendance",tot?kvs([["Rate",rate+"% ("+tot+" days recorded)"],["Present / Late",cnt.present+" / "+cnt.late],["Absent / Excused",cnt.absent+" / "+cnt.excused],["Last absent",(att.find(a=>String(a.status).toLowerCase()==="absent")||{}).attendance_date]]):'<p class="mut">No attendance recorded yet.</p>');
   if(perm.fee||perm.ad){const tb=bl.reduce((a,b)=>a+Number(b.billed||0),0),tp=bl.reduce((a,b)=>a+Number(b.paid||0),0);
-    h+=sec("Fees",bl.length?kvs([["Billed",money(tb)],["Paid",money(tp)],["Balance",money(tb-tp)]].concat(bl.map(b=>[tname(b.term_id),`<div>Billed ${esc(money(b.billed))}</div><div>Paid ${esc(money(b.paid))}</div><div>Balance ${esc(money(b.balance))}</div>`,1])))+(pay.length?'<p class="mut" style="margin:8px 0 2px">Recent payments</p>'+pay.slice(0,5).map(p=>`<div class="mut">${esc(p.receipt_no||"")} · ${money(p.amount)} · ${esc(String(p.method||"").replace("_"," "))} · ${esc(String(p.created_at||"").slice(0,10))}</div>`).join(""):""):'<p class="mut">No fees billed yet.</p>')}
+    h+=dt("Fees",bl.length?kvs([["Billed",money(tb)],["Paid",money(tp)],["Balance",money(tb-tp)]].concat(bl.map(b=>[tname(b.term_id),`<div>Billed ${esc(money(b.billed))}</div><div>Paid ${esc(money(b.paid))}</div><div>Balance ${esc(money(b.balance))}</div>`,1])))+(pay.length?'<p class="mut" style="margin:8px 0 2px">Recent payments</p>'+pay.slice(0,5).map(p=>`<div class="mut">${esc(p.receipt_no||"")} · ${money(p.amount)} · ${esc(String(p.method||"").replace("_"," "))} · ${esc(String(p.created_at||"").slice(0,10))}</div>`).join(""):""):'<p class="mut">No fees billed yet.</p>')}
   if(perm.res||perm.ad){const by={};rs.forEach(r=>{const k=r.term_id+"|"+r.subject_id;(by[k]=by[k]||[]).push(Number(r.percent))});
     const byT={};Object.entries(by).forEach(([k,v])=>{const[t,sb2]=k.split("|"),a=Math.round(v.reduce((x,y)=>x+y,0)/v.length);(byT[t]=byT[t]||[]).push([subjects.find(x=>x.id===sb2)?.name||"Subject",a+"% ("+gradeFor(a)+")"])});
     const tOrd=Object.keys(byT).sort((a,b)=>{const ia=terms.findIndex(x=>x.id===a),ib=terms.findIndex(x=>x.id===b);return (ia<0?999:ia)-(ib<0?999:ib)});
-    h+=sec("Results",tOrd.length?tOrd.map(t=>`<div style="margin:8px 0 2px;font-weight:700">${esc(tname(t))}</div>`+kvs(byT[t].sort((a,b)=>String(a[0]).localeCompare(String(b[0]))))).join(""):'<p class="mut">No results yet.</p>')}
+    h+=dt("Results",tOrd.length?tOrd.map(t=>`<div style="margin:8px 0 2px;font-weight:700">${esc(tname(t))}</div>`+kvs(byT[t].sort((a,b)=>String(a[0]).localeCompare(String(b[0]))))).join(""):'<p class="mut">No results yet.</p>')}
   if(perm.ad&&stuInactive(s))h+=stuInactiveNote();
   h+=`<div class="row" style="gap:8px;margin-top:8px">${perm.ad&&!stuInactive(s)?`<button class="alt" style="margin:0" onclick="stuEdit('${i}')">Edit</button>`:""}<button style="margin:0" onclick="closeModal()">Close</button></div>`;
   if($("mdl"))modal(h)}
@@ -5473,4 +5529,28 @@ const _sv2=window.setView;window.setView=function(sec,pg){const r=_sv2.apply(thi
 })();
 /* TEACHER_RC_END */
 </script>
+<style id="plainHeads">
+.mkhd,#trashBox .mkhd,#listBox .mkhd,#linkBox .mkhd,#promoBox .mkhd,#transferBox .mkhd,#mkCard .mkhd,.mkc>.mkhd,#setBox .mkban .mkhd{display:block!important;background:none!important;color:var(--tx)!important;padding:16px 16px 0!important}
+.mkhd .ic{display:none!important}
+.mkhd small{display:none!important}
+.mkhd b{color:var(--tx)!important}
+#setBox .mkban .mkhd{padding:0!important}
+.stl .tx small{display:none!important}
+.stl{min-height:0!important}
+</style>
+<style id="stepsCss">
+.stp{display:none}.stp.on{display:block}
+.stpbar{display:flex;gap:6px;margin:4px 0 6px}.stpbar i{flex:1;height:5px;border-radius:3px;background:var(--bd)}.stpbar i.on{background:var(--pri)}
+.stpt{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 12px}.stpt b{font-size:18px}.stpt span{font-size:13px;color:var(--mut)}
+.stpnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.stpnav button{margin:0}.stpnav .hide{display:none}.stpnav.one{grid-template-columns:1fr}
+#stuBox .stp .sglbl{display:none}
+</style>
+<style id="noSideMove">
+@media screen{
+html{overflow-x:hidden;overscroll-behavior-x:none;width:100%;max-width:100%}
+body{overflow-x:clip;overscroll-behavior-x:none;width:100%;max-width:100%}
+#app,main,header,.card,#side,#bnav{max-width:100%}
+img,video,canvas,svg{max-width:100%}
+}
+</style>
 </body></html>
